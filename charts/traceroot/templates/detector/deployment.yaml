@@ -114,7 +114,7 @@ spec:
                    additionalEnv wins: with the name listed twice, an upgrade can fail or
                    lose that entry. */}}
             {{- $off := eq (toString .Values.detector.firstLookSchedulerEnabled) "false" }}
-            {{- $listed := regexMatch "(?m)name: FIRST_LOOK_SCHEDULER_ENABLED$" (toYaml .Values.additionalEnv) }}
+            {{- $listed := regexMatch "(?m)^- name: FIRST_LOOK_SCHEDULER_ENABLED$" (toYaml .Values.additionalEnv) }}
             {{- if and $off (not $listed) }}
             - name: FIRST_LOOK_SCHEDULER_ENABLED
               value: "false"
